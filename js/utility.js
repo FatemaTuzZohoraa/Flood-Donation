@@ -1,11 +1,13 @@
 function  donations(input_id,donation_id){
-
+    const donating = document.getElementById(input_id).value;
     const donation = parseFloat(document.getElementById(input_id).value);
     const balance = parseFloat(document.getElementById('balance').innerText);
     
     const newBalance = balance - donation;
 
-    if(isNaN(newBalance) || newBalance<0 || donation<=0){          
+    
+
+    if(isNaN(`${donating}`) || newBalance<0 || donation<=0){          
       alert('Invalid input amount! Please enter the valid input.');
       document.getElementById(input_id).value='';
       return;
@@ -22,7 +24,7 @@ function  donations(input_id,donation_id){
       const div = document.createElement('div');
         div.classList.add('lower-history-div');
         
-        console.log(input_id);
+        
         let place='';
         if(input_id === 'input-3'){
           place= 'donated for injured in the Quota Movement';
